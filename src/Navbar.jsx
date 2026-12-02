@@ -26,12 +26,10 @@ export default function Navbar({ loggedIn, onLogin, onLogout }) {
 
     return (
         <header className="navbar">
-            <Link to="/">
-                <Link to="/" className="brand" aria-label="Home">
+            <Link to="/" className="brand" aria-label="Home">
                 <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">
                     <path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z" />
                 </svg>
-            </Link>
             </Link>
             <div className="user-menu" ref={ref}>
                 <button

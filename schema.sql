@@ -1,0 +1,25 @@
+CREATE DATABASE IF NOT EXISTS email_auth CHARACTER SET utf8mb4;
+USE email_auth;
+
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    password VARCHAR(200) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS sessions (
+    id CHAR(64) PRIMARY KEY,
+    user_id INT NOT NULL,
+    expires DATETIME NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS password_resets (
+    token CHAR(64) PRIMARY KEY,
+    user_id INT NOT NULL,
+    expires DATETIME NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+INSERT IGNORE INTO users (email, password) VALUES
+    ('teszt@example.com', 'eb0f054536f8b2e5214cd7b3ff949007:dfc6ca3e34a8611559f3c7d8a4def5a7371da31b4ba00f8b1a9a91eb2f491ebca053d8a2f38b0c0b925aec7f78d78e7dc6a520d53c61fe54c6dc8cb7b4d019f8');
